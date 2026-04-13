@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BSK HealthSystem — Dashboard Manajemen Kesehatan">
+    <meta name="theme-color" content="#0A0E1A">
+    <title>Dashboard — BSK HealthSystem</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=15">
+    <script src="js/theme.js"></script>
+</head>
+<body class="dashboard-page">
+
+    <!-- Background -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow--blue"></div>
+
+    <!-- ══════════ SIDEBAR ══════════ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <svg class="sidebar-logo-icon" width="36" height="36" viewBox="0 0 40 40" fill="none">
+                <rect width="40" height="40" rx="10" fill="url(#sidebarLogoGrad)"/>
+                <path d="M20 8v24M8 20h24" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+                <defs>
+                    <linearGradient id="sidebarLogoGrad" x1="0" y1="0" x2="40" y2="40">
+                        <stop offset="0%" stop-color="#10B981"/> <!-- Emerald -->
+                        <stop offset="100%" stop-color="#14B8A6"/> <!-- Tosca -->
+                    </linearGradient>
+                </defs>
+            </svg>
+            <span class="sidebar-logo-text">BSK Health</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <span class="nav-section-label">Utama</span>
+
+            <a href="#" class="nav-item active" id="nav-dashboard" data-page="dashboard">
+                <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                </svg>
+                Dashboard
+            </a>
+
+            <a href="#" class="nav-item" id="nav-appointments" data-page="appointments">
+                <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                Appointments
+                <span class="nav-badge" id="pendingBadge">3</span>
+            </a>
+
+            <a href="#" class="nav-item" id="nav-patients" data-page="patients">
+                <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                Pasien
+            </a>
+
+            <a href="#" class="nav-item" id="nav-doctors" data-page="doctors">
+                <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                Dokter
+            </a>
+
+            <span class="nav-section-label">Medis</span>
+
+            <a href="#" class="nav-item" id="nav-records" data-page="records">
+                <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                Rekam Medis
+            </a>
+
+            <span class="nav-section-label" id="adminNav">Admin</span>
+
+            <a href="#" class="nav-item" id="nav-audit" data-page="audit">
+                <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                </svg>
+                Audit Log
+            </a>
+
+            <a href="#" class="nav-item" id="nav-security" data-page="security">
+                <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+                Keamanan
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-user" id="userMenu">
+                <div class="user-avatar" id="userAvatarText">A</div>
+                <div class="user-info">
+                    <div class="user-name" id="sidebarUserName">Loading...</div>
+                    <div class="user-role" id="sidebarUserRole">—</div>
+                </div>
+                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="color:var(--clr-text-muted); flex-shrink:0">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l4-4 4 4m0 6l-4 4-4-4"/>
+                </svg>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ══════════ MAIN CONTENT ══════════ -->
+    <main class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-title">
+                <h2 id="pageTitle">Dashboard</h2>
+                <p id="pageSubtitle">Selamat datang di BSK HealthSystem</p>
+            </div>
+                        <div class="topbar-actions">
+                <button class="icon-btn" title="Toggle Theme" id="themeToggleBtn" aria-label="Toggle Theme">
+                    <svg id="iconMoon" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                    <svg id="iconSun" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="display:none">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 7a5 5 0 100 10A5 5 0 0012 7z"/>
+                    </svg>
+                </button>
+                <button class="icon-btn" title="Pencarian (Ctrl+K)" id="searchBtn" aria-label="Pencarian">
+                    <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </button>
+                <button class="icon-btn" title="Notifikasi" id="notifBtn" aria-label="Notifikasi" style="position:relative">
+                    <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                    </svg>
+                    <span class="notif-dot" id="notifDot"></span>
+                </button>
+                <button class="btn btn-sm btn-ghost" id="logoutBtn">
+                    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                    </svg>
+                    Logout
+                </button>
+            </div>
+        
+
+        <!-- Notification Dropdown -->
+        <div id="notifDropdown" style="display:none;position:fixed;top:72px;right:20px;width:320px;background:#fff;border:1px solid #E2E8F0;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,0.13);z-index:9998;overflow:hidden;">
+            <div style="padding:14px 18px;border-bottom:1px solid #E2E8F0;display:flex;justify-content:space-between;align-items:center;background:#F8FAFC;">
+                <span style="font-weight:700;font-size:0.9rem;color:#0F172A;">&#128276; Notifikasi</span>
+                <button id="clearNotifBtn" style="font-size:0.72rem;color:#1D4ED8;background:none;border:none;cursor:pointer;font-weight:600;padding:0;">Hapus Semua</button>
+            </div>
+            <div id="notifList" style="max-height:280px;overflow-y:auto;">
+                <div class="notif-item" style="padding:12px 18px;border-bottom:1px solid #F1F5F9;display:flex;gap:10px;cursor:pointer;transition:background 0.15s;" onmouseenter="this.style.background='#F0F9FF'" onmouseleave="this.style.background='#fff'">
+                    <span style="font-size:1.1rem;margin-top:1px;">&#128203;</span>
+                    <div><div style="font-size:0.82rem;font-weight:600;color:#0F172A;">4 Appointment Menunggu Konfirmasi</div><div style="font-size:0.71rem;color:#64748B;margin-top:2px;">Beberapa menit lalu</div></div>
+                </div>
+                <div class="notif-item" style="padding:12px 18px;border-bottom:1px solid #F1F5F9;display:flex;gap:10px;cursor:pointer;transition:background 0.15s;" onmouseenter="this.style.background='#F0F9FF'" onmouseleave="this.style.background='#fff'">
+                    <span style="font-size:1.1rem;margin-top:1px;">&#128100;</span>
+                    <div><div style="font-size:0.82rem;font-weight:600;color:#0F172A;">Pasien Baru Terdaftar</div><div style="font-size:0.71rem;color:#64748B;margin-top:2px;">1 jam yang lalu</div></div>
+                </div>
+                <div class="notif-item" style="padding:12px 18px;display:flex;gap:10px;cursor:pointer;transition:background 0.15s;" onmouseenter="this.style.background='#F0F9FF'" onmouseleave="this.style.background='#fff'">
+                    <span style="font-size:1.1rem;margin-top:1px;">&#9989;</span>
+                    <div><div style="font-size:0.82rem;font-weight:600;color:#0F172A;">Rekam Medis Diperbarui</div><div style="font-size:0.71rem;color:#64748B;margin-top:2px;">3 jam yang lalu</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Overlay -->
+        <div id="searchOverlay" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.55);z-index:9999;backdrop-filter:blur(4px);">
+            <div style="display:flex;align-items:flex-start;justify-content:center;padding-top:100px;padding-left:16px;padding-right:16px;">
+                <div style="background:#FFFFFF;border-radius:16px;width:100%;max-width:580px;box-shadow:0 25px 60px rgba(0,0,0,0.2);overflow:hidden;">
+                    <div style="display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid #E2E8F0;">
+                        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#94A3B8"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        <input id="searchInput" type="text" placeholder="Cari pasien, dokter, appointment..." autocomplete="off" style="flex:1;border:none;outline:none;font-size:1rem;color:#0F172A;background:transparent;font-family:inherit;">
+                        <kbd id="closeSearchBtn" style="border:1px solid #CBD5E1;background:#F1F5F9;border-radius:6px;padding:3px 8px;font-size:0.72rem;color:#64748B;cursor:pointer;font-family:inherit;">ESC</kbd>
+                    </div>
+                    <div id="searchResults" style="padding:12px;max-height:360px;overflow-y:auto;">
+                        <p style="padding:16px;color:#94A3B8;font-size:0.83rem;text-align:center;margin:0;">Ketik nama pasien, dokter, atau kode appointment untuk mencari...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <div class="page-content">
+
+            <!-- ══ DASHBOARD PAGE ══ -->
+            <div id="page-dashboard">
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card blue fade-in-up delay-1">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">👥</div>
+                            <span class="stat-card-change up">+12%</span>
+                        </div>
+                        <div class="stat-card-value" id="statTotalPatients">—</div>
+                        <div class="stat-card-label">Total Pasien Terdaftar</div>
+                    </div>
+                    <div class="stat-card emerald fade-in-up delay-2">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">📅</div>
+                            <span class="stat-card-change up">+5</span>
+                        </div>
+                        <div class="stat-card-value" id="statTodayAppts">—</div>
+                        <div class="stat-card-label">Appointment Hari Ini</div>
+                    </div>
+                    <div class="stat-card purple fade-in-up delay-3">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">🩺</div>
+                            <span class="stat-card-change up">2 aktif</span>
+                        </div>
+                        <div class="stat-card-value" id="statDoctors">—</div>
+                        <div class="stat-card-label">Dokter Tersedia</div>
+                    </div>
+                    <div class="stat-card amber fade-in-up delay-4">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">⏳</div>
+                            <span class="stat-card-change down">Perlu konfirmasi</span>
+                        </div>
+                        <div class="stat-card-value" id="statPending">—</div>
+                        <div class="stat-card-label">Appointment Pending</div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Grid -->
+                <div class="dashboard-grid">
+                    <!-- Appointments Today -->
+                    <div class="card fade-in-up">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">📅 Appointment Hari Ini</div>
+                                <div class="card-subtitle" id="todayDate">—</div>
+                            </div>
+                            <button class="btn btn-sm btn-ghost" id="newAppointmentBtn">+ Tambah</button>
+                        </div>
+                        <div style="overflow-x:auto;">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Pasien</th>
+                                        <th>Dokter</th>
+                                        <th>Waktu</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="appointmentsTbody">
+                                    <tr><td colspan="5" style="text-align:center; color:var(--clr-text-muted); padding:2rem;">Memuat data...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Doctor List -->
+                    <div class="card fade-in-up delay-2">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">🩺 Dokter Tersedia</div>
+                                <div class="card-subtitle">Status hari ini</div>
+                            </div>
+                        </div>
+                        <div class="doctor-list" id="doctorList">
+                            <div style="padding:2rem; text-align:center; color:var(--clr-text-muted)">Memuat...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══ OTHER PAGES (hidden by default) ══ -->
+            <div id="page-appointments" style="display:none;">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">📅 Manajemen Appointment</div>
+                            <div class="card-subtitle">Kelola semua jadwal konsultasi</div>
+                        </div>
+                        <button class="btn btn-sm btn-primary" id="newApptBtn2" onclick="BSKApp.openNewAppointmentModal()">+ Buat Appointment</button>
+                    </div>
+                    <div style="overflow-x:auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr><th>Kode</th><th>Pasien</th><th>Dokter</th><th>Jadwal</th><th>Status</th><th>Aksi</th></tr>
+                            </thead>
+                            <tbody id="allAppointmentsTbody">
+                                <tr><td colspan="6" style="text-align:center; padding:2rem; color:var(--clr-text-muted)">Memuat data appointment...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-patients" style="display:none;">
+                <div class="card">
+                    <div class="card-header">
+                        <div><div class="card-title">👥 Daftar Pasien</div></div>
+                        <button class="btn btn-sm btn-ghost" id="exportPatientsBtn">Export</button>
+                    </div>
+                    <div style="overflow-x:auto;">
+                        <table class="data-table">
+                            <thead><tr><th>Kode</th><th>Nama</th><th>Usia</th><th>Asuransi</th><th>Appointment</th><th>Aksi</th></tr></thead>
+                            <tbody id="patientsTbody">
+                                <tr><td colspan="6" style="text-align:center; padding:2rem; color:var(--clr-text-muted)">Memuat data pasien...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-doctors" style="display:none;">
+                <div class="card">
+                    <div class="card-header">
+                        <div><div class="card-title">🩺 Daftar Dokter</div></div>
+                    </div>
+                    <div class="doctor-list" id="fullDoctorList">
+                        <div style="padding:2rem; text-align:center; color:var(--clr-text-muted)">Memuat...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-records" style="display:none;">
+                <div class="card">
+                    <div class="card-header">
+                        <div><div class="card-title">📋 Rekam Medis</div><div class="card-subtitle">Data sensitif — dilindungi RBAC</div></div>
+                    </div>
+                    <div style="overflow-x:auto;">
+                        <table class="data-table">
+                            <thead><tr><th>Kode</th><th>Pasien</th><th>Dokter</th><th>Diagnosis</th><th>Tanggal</th><th>Aksi</th></tr></thead>
+                            <tbody id="recordsTbody">
+                                <tr><td colspan="6" style="text-align:center; padding:2rem; color:var(--clr-text-muted)">Memuat rekam medis...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-audit" style="display:none;">
+                <div class="card">
+                    <div class="card-header">
+                        <div><div class="card-title">🔍 Audit Log</div><div class="card-subtitle">Semua aktivitas tercatat</div></div>
+                    </div>
+                    <div style="overflow-x:auto;">
+                        <table class="data-table">
+                            <thead><tr><th>Waktu</th><th>User</th><th>Aksi</th><th>Resource</th><th>IP</th></tr></thead>
+                            <tbody id="auditTbody">
+                                <tr><td colspan="5" style="text-align:center; padding:2rem; color:var(--clr-text-muted)">Memuat audit log...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-security" style="display:none;">
+                <div style="display:grid; gap:1.5rem;">
+                    <div class="card">
+                        <div class="card-header">
+                            <div><div class="card-title">🛡️ Keamanan Sistem</div><div class="card-subtitle">Status keamanan real-time</div></div>
+                        </div>
+                        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; padding:1.5rem;">
+                            <div class="stat-card emerald">
+                                <div class="stat-card-icon">✅</div>
+                                <div class="stat-card-value" style="font-size:1.2rem">HTTPS</div>
+                                <div class="stat-card-label">SSL/TLS Aktif</div>
+                            </div>
+                            <div class="stat-card emerald">
+                                <div class="stat-card-icon">🔐</div>
+                                <div class="stat-card-value" style="font-size:1.2rem">RBAC</div>
+                                <div class="stat-card-label">Role-Based Access</div>
+                            </div>
+                            <div class="stat-card emerald">
+                                <div class="stat-card-icon">📝</div>
+                                <div class="stat-card-value" style="font-size:1.2rem">AUDIT</div>
+                                <div class="stat-card-label">Full Audit Trail</div>
+                            </div>
+                            <div class="stat-card blue">
+                                <div class="stat-card-icon">⏱️</div>
+                                <div class="stat-card-value" style="font-size:1.2rem">24h</div>
+                                <div class="stat-card-label">Token Expiry</div>
+                            </div>
+                            <div class="stat-card blue">
+                                <div class="stat-card-icon">🚫</div>
+                                <div class="stat-card-value" style="font-size:1.2rem">5x</div>
+                                <div class="stat-card-label">Max Login Attempts</div>
+                            </div>
+                            <div class="stat-card purple">
+                                <div class="stat-card-icon">🔒</div>
+                                <div class="stat-card-value" style="font-size:1.2rem">bcrypt</div>
+                                <div class="stat-card-label">Password Hashing</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ══ MODAL: New Appointment ══ -->
+    <div class="modal-overlay" id="appointmentModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">📅 Buat Appointment Baru</h3>
+                <button class="modal-close" id="closeApptModal">✕</button>
+            </div>
+            <form id="appointmentForm">
+                <div class="auth-form" style="gap:1rem">
+                    <div class="form-group">
+                        <label class="form-label">Dokter</label>
+                        <div class="input-wrapper">
+                            <select id="apptDoctor" class="form-input" style="padding-left:1rem">
+                                <option value="">Pilih dokter...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Jadwal</label>
+                        <div class="input-wrapper">
+                            <input type="datetime-local" id="apptSchedule" class="form-input" style="padding-left:1rem">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Keluhan</label>
+                        <textarea id="apptComplaint" class="form-input" rows="3" style="padding-left:1rem; resize:vertical;" placeholder="Deskripsikan keluhan pasien..."></textarea>
+                    </div>
+                    <div style="display:flex; gap:0.75rem; margin-top:0.5rem">
+                        <button type="submit" class="btn btn-primary" style="flex:1">Buat Appointment</button>
+                        <button type="button" class="btn btn-ghost" id="cancelApptModal" style="flex:1">Batal</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

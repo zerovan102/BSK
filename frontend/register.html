@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BSK — Sistem Informasi Manajemen Kesehatan modern. Pendaftaran Pasien Baru.">
+    <meta name="theme-color" content="#0A0E1A">
+    <title>BSK HealthSystem — Daftar Akun Baru</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=15">
+</head>
+<body class="auth-page">
+
+    <!-- Background animated -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow--blue"></div>
+    <div class="bg-glow bg-glow--purple"></div>
+
+    <div class="auth-container">
+        <!-- Left Panel: Branding -->
+        <div class="auth-branding">
+            <div class="brand-logo">
+                <div class="brand-icon">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <rect width="40" height="40" rx="12" fill="url(#logoGrad)"/>
+                        <path d="M20 8v24M8 20h24" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#3B82F6"/>
+                                <stop offset="100%" stop-color="#1034A6"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="brand-name">BSK Health</h1>
+                    <p class="brand-tag">Pendaftaran Pasien Online</p>
+                </div>
+            </div>
+
+            <div class="brand-features" style="margin-top:2rem;">
+                <div class="brand-feature">
+                    <span class="feature-icon">✨</span>
+                    <div>
+                        <h3>Cepat & Mudah</h3>
+                        <p>Daftar tanpa perlu antre di rumah sakit</p>
+                    </div>
+                </div>
+                <div class="brand-feature">
+                    <span class="feature-icon">📅</span>
+                    <div>
+                        <h3>Booking Praktis</h3>
+                        <p>Buat appointment langsung dari gadget Anda</p>
+                    </div>
+                </div>
+                <div class="brand-feature">
+                    <span class="feature-icon">📋</span>
+                    <div>
+                        <h3>Riwayat Terintegrasi</h3>
+                        <p>Akses hasil diagnosis dengan aman kapan saja</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="flex-grow:1"></div>
+            <!-- Security badge -->
+            <div class="security-badge" style="justify-content:flex-start; padding:0;">
+                <svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                Semua data dilindungi dengan enkripsi AES-256
+            </div>
+        </div>
+
+        <!-- Right Panel: Register Form -->
+        <div class="auth-form-panel">
+            <div class="auth-card glass-card">
+                <div class="auth-header">
+                    <h2>Daftar Akun Baru</h2>
+                    <p>Buat akun portal pasien Anda</p>
+                </div>
+
+                <div id="alertBox" class="alert hidden"></div>
+
+                <form id="registerForm" class="auth-form" novalidate onsubmit="handleRegister(event)">
+                    
+                    <div class="form-group">
+                        <label for="name" class="form-label">Nama Lengkap</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">👤</span>
+                            <input type="text" id="name" name="name" class="form-input" placeholder="Budi Santoso" autocomplete="name" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Aktif</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">✉️</span>
+                            <input type="email" id="email" name="email" class="form-input" placeholder="budi@example.com" autocomplete="email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="form-label">Buat Password</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" id="password" name="password" class="form-input" placeholder="Minimal 8 karakter" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="registerBtn" class="btn btn-primary btn-full">
+                        <span id="registerBtnText">Daftar Sekarang</span>
+                    </button>
+                    
+                    <p style="font-size:0.75rem; color:var(--clr-text-muted); margin-top:0.5rem; text-align:center;">
+                        Dengan mendaftar, Anda menyetujui Ketentuan Layanan & Kebijakan Privasi BSK Health.
+                    </p>
+                </form>
+
+                <div class="auth-footer" style="margin-top:2rem; border-top:1px solid rgba(255,255,255,0.05); padding-top:1.5rem;">
+                    <p>Sudah memiliki akun? 
+                        <a href="index.html" class="link-accent">Masuk di sini</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sederhana script untuk keperluan Demo (karena ini belum terkoneksi Real API) -->
+    <script>
+        function handleRegister(e) {
+            e.preventDefault();
+            const btn = document.getElementById('registerBtn');
+            const alertBox = document.getElementById('alertBox');
+            
+            // Validasi dasar
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const pass = document.getElementById('password').value;
+
+            if(!name || !email || !pass) {
+                alertBox.textContent = "Semua kolom wajib diisi!";
+                alertBox.className = "alert alert-error";
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = `<span style="opacity:0.5">Memproses...</span>`;
+
+            // Simulasi loading 1 detik
+            setTimeout(() => {
+                alertBox.textContent = "Pendaftaran Berhasil! Mengalihkan ke Halaman Login...";
+                alertBox.className = "alert alert-success";
+                
+                // Set data mock ke session dummy jika mau
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BSK — Sistem Informasi Manajemen Kesehatan modern dengan keamanan tingkat enterprise.">
+    <meta name="theme-color" content="#0A0E1A">
+    <title>BSK HealthSystem — Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=15">
+</head>
+<body class="auth-page">
+
+    <!-- Background animated -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow--blue"></div>
+    <div class="bg-glow bg-glow--purple"></div>
+
+    <div class="auth-container">
+        <!-- Left Panel: Branding -->
+        <div class="auth-branding">
+            <div class="brand-logo">
+                <div class="brand-icon">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <rect width="40" height="40" rx="12" fill="url(#logoGrad)"/>
+                        <path d="M20 8v24M8 20h24" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#3B82F6"/>
+                                <stop offset="100%" stop-color="#1034A6"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="brand-name">BSK Health</h1>
+                    <p class="brand-tag">Healthcare Management System</p>
+                </div>
+            </div>
+
+            <div class="brand-features">
+                <div class="brand-feature">
+                    <span class="feature-icon">🔐</span>
+                    <div>
+                        <h3>Keamanan Enterprise</h3>
+                        <p>Enkripsi end-to-end, RBAC berlapis, audit log lengkap</p>
+                    </div>
+                </div>
+                <div class="brand-feature">
+                    <span class="feature-icon">🏥</span>
+                    <div>
+                        <h3>Manajemen Rekam Medis</h3>
+                        <p>Rekam medis digital terintegrasi & terstruktur</p>
+                    </div>
+                </div>
+                <div class="brand-feature">
+                    <span class="feature-icon">📅</span>
+                    <div>
+                        <h3>Smart Appointment</h3>
+                        <p>Anti double-booking dengan concurrency control</p>
+                    </div>
+                </div>
+                <div class="brand-feature">
+                    <span class="feature-icon">👥</span>
+                    <div>
+                        <h3>Multi-Role Access</h3>
+                        <p>Admin, Dokter, Pasien, Perawat dengan akses berbeda</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="brand-stats">
+                <div class="stat-item">
+                    <span class="stat-value">100+</span>
+                    <span class="stat-label">Users</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-value">99.9%</span>
+                    <span class="stat-label">Uptime</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-value">256-bit</span>
+                    <span class="stat-label">Encryption</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel: Login Form -->
+        <div class="auth-form-panel">
+            <div class="auth-card glass-card">
+                <div class="auth-header">
+                    <h2>Selamat Datang</h2>
+                    <p>Masuk ke sistem manajemen kesehatan</p>
+                </div>
+
+                <!-- Alert container -->
+                <div id="alertBox" class="alert hidden"></div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form" novalidate>
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </span>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                class="form-input"
+                                placeholder="dokter@bsk.id"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+                        <span class="field-error" id="emailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="form-label">
+                            Password
+                            <a href="#" class="forgot-link" id="forgotLink">Lupa password?</a>
+                        </label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                </svg>
+                            </span>
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                class="form-input"
+                                placeholder="••••••••"
+                                autocomplete="current-password"
+                                required
+                            >
+                            <button type="button" class="toggle-password" id="togglePassword" aria-label="Tampilkan password">
+                                <svg id="eyeIcon" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <span class="field-error" id="passwordError"></span>
+                    </div>
+
+                    <!-- Role selector untuk demo -->
+                    <div class="form-group">
+                        <label class="form-label">Demo Login Cepat</label>
+                        <div class="role-pills">
+                            <button type="button" class="role-pill" data-role="admin">Admin</button>
+                            <button type="button" class="role-pill" data-role="doctor">Dokter</button>
+                            <button type="button" class="role-pill" data-role="patient">Pasien</button>
+                            <button type="button" class="role-pill" data-role="nurse">Perawat</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="loginBtn" class="btn btn-primary btn-full">
+                        <span id="loginBtnText">Masuk ke Sistem</span>
+                        <div id="loginSpinner" class="spinner hidden"></div>
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>Belum punya akun?
+                        <a href="register.html" id="registerLink" class="link-accent">Daftar sebagai Pasien</a>
+                    </p>
+                </div>
+
+                <!-- Security badge -->
+                <div class="security-badge">
+                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    </svg>
+                    Koneksi terenkripsi · SSL/TLS · HIPAA Compliant
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>
